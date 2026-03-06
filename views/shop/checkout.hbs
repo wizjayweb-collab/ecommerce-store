@@ -1,0 +1,42 @@
+<div class="container">
+  <h1 class="page-title">💳 Checkout</h1>
+  <div class="checkout-layout">
+    <div class="checkout-form-wrap">
+      <h3>Shipping Information</h3>
+      <form action="/cart/checkout" method="POST" class="checkout-form">
+        <div class="form-row-2">
+          <div class="fg"><label>Full Name *</label><input type="text" name="name" {{#if user}}value="{{user.name}}"{{/if}} required></div>
+          <div class="fg"><label>Email *</label><input type="email" name="email" {{#if user}}value="{{user.email}}"{{/if}} required></div>
+        </div>
+        <div class="fg"><label>Phone *</label><input type="tel" name="phone" required></div>
+        <div class="fg"><label>Address *</label><input type="text" name="address" required></div>
+        <div class="form-row-2">
+          <div class="fg"><label>City *</label><input type="text" name="city" required></div>
+          <div class="fg"><label>State *</label><input type="text" name="state" required></div>
+        </div>
+        <div class="fg">
+          <label>Payment Method</label>
+          <select name="payment_method">
+            <option value="pay_on_delivery">💵 Pay on Delivery</option>
+            <option value="bank_transfer">🏦 Bank Transfer</option>
+          </select>
+        </div>
+        <div class="fg"><label>Order Notes</label><textarea name="notes" rows="3" placeholder="Any special instructions..."></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:16px">Place Order →</button>
+      </form>
+    </div>
+    <div class="checkout-summary">
+      <h3>Order Summary</h3>
+      {{#each items}}
+      <div class="co-item">
+        <span>{{this.name}} × {{this.qty}}</span>
+        <span>{{../cfg.currency}}{{this.lineTotal}}</span>
+      </div>
+      {{/each}}
+      <div class="co-divider"></div>
+      <div class="co-row"><span>Subtotal</span><span>{{cfg.currency}}{{subtotal}}</span></div>
+      <div class="co-row"><span>Shipping</span><span>{{#if (eq shipping '0.00')}}FREE{{else}}{{cfg.currency}}{{shipping}}{{/if}}</span></div>
+      <div class="co-row co-total"><span>Total</span><span>{{cfg.currency}}{{total}}</span></div>
+    </div>
+  </div>
+</div>

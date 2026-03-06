@@ -1,0 +1,35 @@
+<div class="container">
+  <h1 class="page-title">❤️ My Wishlist</h1>
+  {{#if items.length}}
+  <div class="products-grid">
+    {{#each items}}
+    <div class="product-card">
+      <a href="/product/{{this.slug}}" class="product-img-wrap">
+        {{#if this.images.[0]}}
+          <img src="{{this.images.[0]}}" alt="{{this.name}}">
+        {{else}}
+          <div class="product-img-placeholder">🛍️</div>
+        {{/if}}
+      </a>
+      <div class="product-info">
+        <h3><a href="/product/{{this.slug}}">{{this.name}}</a></h3>
+        <div class="product-price">
+          <span class="price-main">{{../cfg.currency}}{{this.price}}</span>
+        </div>
+        <form action="/cart/add" method="POST">
+          <input type="hidden" name="product_id" value="{{this.id}}">
+          <input type="hidden" name="qty" value="1">
+          <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+        </form>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <div class="empty-state">
+    <div style="font-size:4rem">❤️</div>
+    <h3>Your wishlist is empty</h3>
+    <a href="/shop" class="btn-primary">Browse Products</a>
+  </div>
+  {{/if}}
+</div>

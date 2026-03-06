@@ -1,0 +1,16 @@
+<div class="page-header"><h1>👥 Customers</h1></div>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Orders</th><th>Joined</th></tr></thead>
+    <tbody>
+      {{#each customers}}
+      <tr>
+        <td><span class="customer-avatar">{{firstChar this.name}}</span><strong>{{this.name}}</strong></td>
+        <td>{{this.email}}</td>
+        <td><span class="badge">{{this.order_count}}</span></td>
+        <td><small>{{formatDate this.created_at}}</small></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,23 @@
+<div class="page-header"><h1>⚙️ Store Settings</h1></div>
+<div class="admin-card">
+  <form action="/admin/settings" method="POST" class="admin-form">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="fg"><label>Store Name</label><input type="text" name="store_name" value="{{cfg.store_name}}"></div>
+      <div class="fg"><label>Tagline</label><input type="text" name="store_tagline" value="{{cfg.store_tagline}}"></div>
+      <div class="fg"><label>Email</label><input type="email" name="store_email" value="{{cfg.store_email}}"></div>
+      <div class="fg"><label>Phone</label><input type="text" name="store_phone" value="{{cfg.store_phone}}"></div>
+      <div class="fg"><label>Address</label><input type="text" name="store_address" value="{{cfg.store_address}}"></div>
+      <div class="fg"><label>Currency Symbol</label><input type="text" name="currency" value="{{cfg.currency}}"></div>
+      <div class="fg"><label>Shipping Fee</label><input type="number" name="shipping_fee" step="0.01" value="{{cfg.shipping_fee}}"></div>
+      <div class="fg"><label>Free Shipping Above</label><input type="number" name="free_shipping_above" value="{{cfg.free_shipping_above}}"></div>
+    </div>
+    <div class="fg"><label>Hero Title</label><input type="text" name="hero_title" value="{{cfg.hero_title}}"></div>
+    <div class="fg"><label>Hero Description</label><textarea name="hero_desc" rows="2">{{cfg.hero_desc}}</textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <div class="fg"><label>Facebook</label><input type="text" name="facebook" value="{{cfg.facebook}}"></div>
+      <div class="fg"><label>Instagram</label><input type="text" name="instagram" value="{{cfg.instagram}}"></div>
+      <div class="fg"><label>Twitter</label><input type="text" name="twitter" value="{{cfg.twitter}}"></div>
+    </div>
+    <button type="submit" class="btn-primary-admin">💾 Save Settings</button>
+  </form>
+</div>

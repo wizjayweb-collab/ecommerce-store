@@ -1,0 +1,48 @@
+<div class="container">
+  <h1 class="page-title">👤 My Account</h1>
+  <div class="account-layout">
+    <div class="account-sidebar">
+      <div class="account-avatar">{{firstChar user.name}}</div>
+      <div class="account-name">{{user.name}}</div>
+      <div class="account-email">{{user.email}}</div>
+      <nav class="account-nav">
+        <a href="/auth/account" class="active">📦 My Orders</a>
+        <a href="/wishlist">❤️ Wishlist</a>
+        <a href="/auth/logout">🚪 Logout</a>
+      </nav>
+    </div>
+    <div class="account-main">
+      {{#if success}}<div class="alert-success-sm">✅ {{success}}</div>{{/if}}
+      <div class="account-card">
+        <h3>📦 Recent Orders</h3>
+        {{#if orders.length}}
+        <table class="orders-table">
+          <thead><tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            {{#each orders}}
+            <tr>
+              <td>#{{this.id}}</td>
+              <td>{{formatDate this.created_at}}</td>
+              <td>{{../cfg.currency}}{{this.total}}</td>
+              <td><span class="status-badge status-{{this.status}}">{{this.status}}</span></td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+        {{else}}
+        <div class="empty-state-sm">No orders yet. <a href="/shop">Start shopping!</a></div>
+        {{/if}}
+      </div>
+      <div class="account-card">
+        <h3>✏️ Edit Profile</h3>
+        <form action="/auth/account" method="POST" class="auth-form">
+          <div class="form-row-2">
+            <div class="fg"><label>Name</label><input type="text" name="name" value="{{user.name}}" required></div>
+            <div class="fg"><label>Email</label><input type="email" name="email" value="{{user.email}}" required></div>
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

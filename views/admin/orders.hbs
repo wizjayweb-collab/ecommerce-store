@@ -1,0 +1,33 @@
+<div class="page-header"><h1>🛒 Orders</h1></div>
+<div class="admin-card">
+  {{#if orders.length}}
+  <table class="admin-table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>View</th></tr></thead>
+    <tbody>
+      {{#each orders}}
+      <tr>
+        <td>#{{this.id}}</td>
+        <td><strong>{{this.guest_name}}</strong><br><small>{{this.guest_email}}</small></td>
+        <td><strong>${{this.total}}</strong></td>
+        <td><small>{{this.payment_method}}</small></td>
+        <td>
+          <form action="/admin/orders/{{this.id}}/status" method="POST">
+            <select name="status" onchange="this.form.submit()" style="padding:4px 8px;border-radius:6px;border:1px solid #ddd;font-size:0.8rem">
+              <option value="pending" {{#if (eq this.status 'pending')}}selected{{/if}}>⏳ Pending</option>
+              <option value="confirmed" {{#if (eq this.status 'confirmed')}}selected{{/if}}>✅ Confirmed</option>
+              <option value="shipped" {{#if (eq this.status 'shipped')}}selected{{/if}}>🚚 Shipped</option>
+              <option value="delivered" {{#if (eq this.status 'delivered')}}selected{{/if}}>📦 Delivered</option>
+              <option value="cancelled" {{#if (eq this.status 'cancelled')}}selected{{/if}}>❌ Cancelled</option>
+            </select>
+          </form>
+        </td>
+        <td><small>{{formatDate this.created_at}}</small></td>
+        <td><a href="/admin/orders/{{this.id}}" class="btn-sm">👁️</a></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="empty-state">🛒 No orders yet</div>
+  {{/if}}
+</div>

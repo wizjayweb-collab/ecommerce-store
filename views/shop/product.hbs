@@ -1,0 +1,156 @@
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> › <a href="/shop">Shop</a> › <span>{{product.name}}</span>
+  </div>
+
+  <div class="product-detail">
+    <!-- IMAGE -->
+    <div class="product-detail-img">
+      {{#if product.images.[0]}}
+        <img src="{{product.images.[0]}}" alt="{{product.name}}" id="mainImg">
+      {{else}}
+        <div class="product-img-placeholder big">🛍️</div>
+      {{/if}}
+      <div class="product-detail-badges">
+        {{#if product.compare_price}}<span class="badge-sale">🔥 ON SALE</span>{{/if}}
+        {{#unless product.stock}}<span class="badge-oos">Out of Stock</span>{{/unless}}
+        {{#if product.featured}}<span class="badge-featured">⭐ Featured</span>{{/if}}
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-detail-info">
+      <div class="product-cat-tag">{{product.cat_name}}</div>
+      <h1>{{product.name}}</h1>
+
+      <div class="product-rating-row">
+        <span class="stars">{{stars avgRating}}</span>
+        <span class="rating-num">{{avgRating}}/5</span>
+        <span class="rating-count">({{reviewCount}} reviews)</span>
+      </div>
+
+      <div class="product-price-big">
+        <span class="price-main-big">{{cfg.currency}}{{product.price}}</span>
+        {{#if product.compare_price}}
+          <span class="price-old-big">{{cfg.currency}}{{product.compare_price}}</span>
+          <span class="price-save">Save {{cfg.currency}}{{subtract product.compare_price product.price}}</span>
+        {{/if}}
+      </div>
+
+      <p class="product-desc">{{product.description}}</p>
+
+      {{#if product.tags}}
+      <div class="product-tags">
+        {{#each product.tags}}
+        <span class="tag">{{this}}</span>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      <div class="product-stock-info">
+        {{#if product.stock}}
+          <span class="in-stock">✅ In Stock ({{product.stock}} available)</span>
+        {{else}}
+          <span class="out-stock">❌ Out of Stock</span>
+        {{/if}}
+      </div>
+
+      {{#if product.stock}}
+      <form action="/cart/add" method="POST" class="add-to-cart-form">
+        <input type="hidden" name="product_id" value="{{product.id}}">
+        <div class="qty-selector">
+          <button type="button" onclick="changeQty(-1)">−</button>
+          <input type="number" name="qty" id="qtyInput" value="1" min="1" max="{{product.stock}}">
+          <button type="button" onclick="changeQty(1)">+</button>
+        </div>
+        <button type="submit" class="btn-primary btn-add-cart">🛒 Add to Cart</button>
+      </form>
+      {{/if}}
+
+      <div class="product-meta">
+        <span>📦 Free shipping over {{cfg.currency}}{{cfg.free_shipping_above}}</span>
+        <span>↩️ 30-day returns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-section">
+    <h2>Customer Reviews ({{reviewCount}})</h2>
+    <div class="reviews-layout">
+      <div class="reviews-list">
+        {{#each reviews}}
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">{{firstChar this.user_name}}</div>
+            <div>
+              <strong>{{this.user_name}}</strong>
+              <div class="review-stars">{{stars this.rating}}</div>
+            </div>
+            <span class="review-date">{{formatDate this.created_at}}</span>
+          </div>
+          <p>{{this.comment}}</p>
+        </div>
+        {{else}}
+        <div class="empty-state-sm">No reviews yet. Be the first!</div>
+        {{/each}}
+      </div>
+      <div class="review-form-wrap">
+        <h3>Write a Review</h3>
+        {{#if success}}<div class="alert-success-sm">✅ {{success}}</div>{{/if}}
+        <form action="/product/{{product.id}}/review" method="POST" class="review-form">
+          <div class="star-picker" id="starPicker">
+            <span class="star" data-val="1">★</span>
+            <span class="star" data-val="2">★</span>
+            <span class="star" data-val="3">★</span>
+            <span class="star" data-val="4">★</span>
+            <span class="star" data-val="5">★</span>
+          </div>
+          <input type="hidden" name="rating" id="ratingInput" required>
+          <textarea name="comment" rows="4" placeholder="Share your experience..." required></textarea>
+          <button type="submit" class="btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  {{#if related.length}}
+  <div class="related-section">
+    <h2>Related Products</h2>
+    <div class="products-grid">
+      {{#each related}}
+      <div class="product-card">
+        <a href="/product/{{this.slug}}" class="product-img-wrap">
+          {{#if this.images.[0]}}
+            <img src="{{this.images.[0]}}" alt="{{this.name}}" loading="lazy">
+          {{else}}
+            <div class="product-img-placeholder">🛍️</div>
+          {{/if}}
+        </a>
+        <div class="product-info">
+          <h3><a href="/product/{{this.slug}}">{{this.name}}</a></h3>
+          <div class="product-price">
+            <span class="price-main">{{../cfg.currency}}{{this.price}}</span>
+          </div>
+          <form action="/cart/add" method="POST">
+            <input type="hidden" name="product_id" value="{{this.id}}">
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+          </form>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+</div>
+<script>
+function changeQty(d){const i=document.getElementById('qtyInput');i.value=Math.max(1,parseInt(i.value)+d);}
+let sr=0;
+document.querySelectorAll('.star').forEach(s=>{
+  s.addEventListener('mouseover',()=>{document.querySelectorAll('.star').forEach(x=>x.classList.remove('active'));for(let i=0;i<s.dataset.val;i++)document.querySelectorAll('.star')[i].classList.add('active');});
+  s.addEventListener('click',()=>{sr=s.dataset.val;document.getElementById('ratingInput').value=sr;document.querySelectorAll('.star').forEach(x=>x.classList.remove('selected'));for(let i=0;i<sr;i++)document.querySelectorAll('.star')[i].classList.add('selected');});
+});
+document.getElementById('starPicker').addEventListener('mouseleave',()=>{document.querySelectorAll('.star').forEach(x=>x.classList.remove('active'));for(let i=0;i<sr;i++)document.querySelectorAll('.star')[i].classList.add('selected');});
+</script>

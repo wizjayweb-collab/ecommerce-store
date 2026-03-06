@@ -1,0 +1,55 @@
+<div class="page-header"><h1>📦 Products</h1></div>
+<div style="display:grid;grid-template-columns:1fr 1.8fr;gap:24px;align-items:start">
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">➕ Add Product</div></div>
+    <form action="/admin/products" method="POST" enctype="multipart/form-data" class="admin-form">
+      <div class="fg"><label>Name *</label><input type="text" name="name" required></div>
+      <div class="fg"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+      <div class="fg"><label>Price *</label><input type="number" name="price" step="0.01" required></div>
+      <div class="fg"><label>Compare Price</label><input type="number" name="compare_price" step="0.01"></div>
+      <div class="fg"><label>Stock *</label><input type="number" name="stock" value="0" required></div>
+      <div class="fg"><label>Category</label>
+        <select name="category_id">
+          <option value="">None</option>
+          {{#each categories}}
+          <option value="{{this.id}}">{{this.name}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="fg"><label>Tags (comma separated)</label><input type="text" name="tags" placeholder="sale, new, featured"></div>
+      <div class="fg"><label>Product Image</label><input type="file" name="image" accept="image/*"></div>
+      <div class="fg"><label><input type="checkbox" name="featured" value="on"> Featured</label></div>
+      <div class="fg"><label><input type="checkbox" name="active" value="on" checked> Active</label></div>
+      <button type="submit" class="btn-primary-admin" style="width:100%">➕ Add Product</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">📦 All Products ({{products.length}})</div></div>
+    <table class="admin-table">
+      <thead><tr><th>Image</th><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each products}}
+        <tr>
+          <td>
+            {{#if this.images.[0]}}
+              <img src="{{this.images.[0]}}" style="width:48px;height:48px;object-fit:cover;border-radius:8px">
+            {{else}}
+              <div style="width:48px;height:48px;background:#f0f0ff;border-radius:8px;display:flex;align-items:center;justify-content:center">🛍️</div>
+            {{/if}}
+          </td>
+          <td><strong>{{this.name}}</strong><br><small>{{this.cat_name}}</small></td>
+          <td>${{this.price}}</td>
+          <td><span class="badge">{{this.stock}}</span></td>
+          <td><span class="badge {{#if this.active}}badge-success{{else}}badge-muted{{/if}}">{{#if this.active}}Active{{else}}Hidden{{/if}}</span></td>
+          <td>
+            <a href="/admin/products/{{this.id}}/edit" class="btn-sm btn-warning">✏️</a>
+            <form action="/admin/products/{{this.id}}/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete?')">
+              <button type="submit" class="btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

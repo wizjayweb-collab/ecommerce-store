@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h1>Order #{{order.id}}</h1>
+  <a href="/admin/orders" class="btn-sm">← Back</a>
+</div>
+<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px">
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">🛍️ Items</div></div>
+    <table class="admin-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody>
+        {{#each order.items}}
+        <tr>
+          <td>{{this.name}}</td>
+          <td>{{this.qty}}</td>
+          <td>${{this.price}}</td>
+          <td>${{this.total}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    <div style="text-align:right;margin-top:16px"><strong>Total: ${{order.total}}</strong></div>
+  </div>
+  <div>
+    <div class="admin-card">
+      <div class="admin-card-title" style="margin-bottom:12px">👤 Customer</div>
+      <p><strong>{{order.guest_name}}</strong></p>
+      <p>{{order.guest_email}}</p>
+      <p>{{order.guest_phone}}</p>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-title" style="margin-bottom:12px">📦 Shipping Address</div>
+      <p>{{order.shipping_address.address}}</p>
+      <p>{{order.shipping_address.city}}, {{order.shipping_address.state}}</p>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-title" style="margin-bottom:12px">🔄 Update Status</div>
+      <form action="/admin/orders/{{order.id}}/status" method="POST" class="admin-form">
+        <select name="status" style="width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:8px;margin-bottom:12px">
+          <option value="pending" {{#if (eq order.status 'pending')}}selected{{/if}}>⏳ Pending</option>
+          <option value="confirmed" {{#if (eq order.status 'confirmed')}}selected{{/if}}>✅ Confirmed</option>
+          <option value="shipped" {{#if (eq order.status 'shipped')}}selected{{/if}}>🚚 Shipped</option>
+          <option value="delivered" {{#if (eq order.status 'delivered')}}selected{{/if}}>📦 Delivered</option>
+          <option value="cancelled" {{#if (eq order.status 'cancelled')}}selected{{/if}}>❌ Cancelled</option>
+        </select>
+        <button type="submit" class="btn-primary-admin" style="width:100%">Update</button>
+      </form>
+    </div>
+  </div>
+</div>

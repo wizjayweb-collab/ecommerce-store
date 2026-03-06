@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">🛍️ <span>{{cfg.store_name}}</span></a>
+      <div class="nav-search">
+        <form action="/shop" method="GET">
+          <input type="text" name="search" placeholder="Search products..." value="{{search}}">
+          <button type="submit">🔍</button>
+        </form>
+      </div>
+      <div class="nav-actions">
+        {{#if user}}
+          <a href="/auth/account" class="nav-icon" title="Account">👤 <span class="nav-label">{{user.name}}</span></a>
+          <a href="/wishlist" class="nav-icon" title="Wishlist">❤️</a>
+        {{else}}
+          <a href="/auth/login" class="nav-icon">👤 <span class="nav-label">Login</span></a>
+        {{/if}}
+        <a href="/cart" class="nav-icon nav-cart">
+          🛒 <span class="cart-badge" id="cartBadge">{{cartCount}}</span>
+        </a>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <form action="/shop" method="GET" class="mobile-search">
+        <input type="text" name="search" placeholder="Search products...">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="mobile-links">
+        <a href="/">🏠 Home</a>
+        <a href="/shop">🛍️ Shop</a>
+        <a href="/cart">🛒 Cart ({{cartCount}})</a>
+        {{#if user}}
+          <a href="/auth/account">👤 My Account</a>
+          <a href="/wishlist">❤️ Wishlist</a>
+          <a href="/auth/logout">🚪 Logout</a>
+        {{else}}
+          <a href="/auth/login">👤 Login</a>
+          <a href="/auth/register">✨ Register</a>
+        {{/if}}
+      </div>
+    </div>
+  </nav>
+
+  <!-- FLASH MESSAGES -->
+  {{#if success}}<div class="flash flash-success" id="flash">✅ {{success}} <button onclick="this.parentElement.remove()">×</button></div>{{/if}}
+  {{#if error}}<div class="flash flash-error" id="flash">❌ {{error}} <button onclick="this.parentElement.remove()">×</button></div>{{/if}}
+
+  <main class="main-content">{{{body}}}</main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">🛍️ {{cfg.store_name}}</div>
+        <p>{{cfg.store_tagline}}</p>
+        <div class="footer-socials">
+          <a href="{{cfg.facebook}}">📘</a>
+          <a href="{{cfg.instagram}}">📸</a>
+          <a href="{{cfg.twitter}}">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="/shop">All Products</a>
+        <a href="/shop?sort=price_asc">Best Prices</a>
+        <a href="/shop?featured=true">Featured</a>
+        <a href="/orders/track">Track Order</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+        <a href="/auth/account">My Orders</a>
+        <a href="/wishlist">Wishlist</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📍 {{cfg.store_address}}</p>
+        <p>📞 {{cfg.store_phone}}</p>
+        <p>📧 {{cfg.store_email}}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 {{cfg.store_name}}. Built by <a href="https://wizjayweb.is-a.dev" target="_blank">wizjayweb</a></p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

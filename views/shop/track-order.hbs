@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="track-wrap">
+    <h1>📦 Track Your Order</h1>
+    <p>Enter your order ID and email to check your order status</p>
+    <form action="/orders/track" method="POST" class="track-form">
+      <div class="fg"><label>Order ID</label><input type="number" name="order_id" placeholder="e.g. 123" required></div>
+      <div class="fg"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com" required></div>
+      <button type="submit" class="btn-primary" style="width:100%">🔍 Track Order</button>
+    </form>
+    {{#if searched}}
+      {{#if order}}
+      <div class="track-result">
+        <h3>Order #{{order.id}}</h3>
+        <div class="od-row"><span>Status</span><strong class="status-badge status-{{order.status}}">{{order.status}}</strong></div>
+        <div class="od-row"><span>Total</span><strong>{{cfg.currency}}{{order.total}}</strong></div>
+        <div class="od-row"><span>Date</span><strong>{{formatDate order.created_at}}</strong></div>
+        <div class="od-row"><span>Payment</span><strong>{{order.payment_method}}</strong></div>
+      </div>
+      {{else}}
+      <div class="track-notfound">❌ No order found with those details.</div>
+      {{/if}}
+    {{/if}}
+  </div>
+</div>

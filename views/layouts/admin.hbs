@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <span>🛍️ ShopWave</span>
+        <span class="sidebar-sub">Admin Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard" class="sidebar-link {{#if (eq active 'dashboard')}}active{{/if}}">📊 Dashboard</a>
+        <a href="/admin/products" class="sidebar-link {{#if (eq active 'products')}}active{{/if}}">📦 Products</a>
+        <a href="/admin/categories" class="sidebar-link {{#if (eq active 'categories')}}active{{/if}}">🏷️ Categories</a>
+        <a href="/admin/orders" class="sidebar-link {{#if (eq active 'orders')}}active{{/if}}">🛒 Orders</a>
+        <a href="/admin/customers" class="sidebar-link {{#if (eq active 'customers')}}active{{/if}}">👥 Customers</a>
+        <a href="/admin/reviews" class="sidebar-link {{#if (eq active 'reviews')}}active{{/if}}">⭐ Reviews</a>
+        <a href="/admin/coupons" class="sidebar-link {{#if (eq active 'coupons')}}active{{/if}}">🎟️ Coupons</a>
+        <div class="sidebar-divider"></div>
+        <a href="/admin/settings" class="sidebar-link {{#if (eq active 'settings')}}active{{/if}}">⚙️ Settings</a>
+        <a href="/" target="_blank" class="sidebar-link">🏠 View Store</a>
+        <div class="sidebar-divider"></div>
+        <a href="/auth/logout" class="sidebar-link sidebar-logout">🚪 Logout</a>
+      </nav>
+    </aside>
+    <div class="admin-content">
+      <div class="mobile-topbar">
+        <div class="mobile-topbar-brand">🛍️ ShopWave Admin</div>
+        <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+      </div>
+      <div class="admin-main">
+        {{#if success}}<div class="alert alert-success">✅ {{success}} <button onclick="this.parentElement.remove()">×</button></div>{{/if}}
+        {{#if error}}<div class="alert alert-error">❌ {{error}} <button onclick="this.parentElement.remove()">×</button></div>{{/if}}
+        {{{body}}}
+      </div>
+    </div>
+  </div>
+  <script>
+    function openSidebar(){document.getElementById('adminSidebar').classList.add('open');document.getElementById('sidebarOverlay').classList.add('open');}
+    function closeSidebar(){document.getElementById('adminSidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');}
+  </script>
+</body>
+</html>

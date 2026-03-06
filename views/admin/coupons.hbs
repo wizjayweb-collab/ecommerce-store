@@ -1,0 +1,40 @@
+<div class="page-header"><h1>🎟️ Coupons</h1></div>
+<div style="display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start">
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">➕ Create Coupon</div></div>
+    <form action="/admin/coupons" method="POST" class="admin-form">
+      <div class="fg"><label>Code *</label><input type="text" name="code" placeholder="SAVE20" required></div>
+      <div class="fg"><label>Type</label>
+        <select name="type">
+          <option value="percent">Percent %</option>
+          <option value="fixed">Fixed $</option>
+        </select>
+      </div>
+      <div class="fg"><label>Value *</label><input type="number" name="value" step="0.01" required></div>
+      <div class="fg"><label>Min Order</label><input type="number" name="min_order" value="0"></div>
+      <div class="fg"><label>Max Uses</label><input type="number" name="max_uses" value="100"></div>
+      <button type="submit" class="btn-primary-admin" style="width:100%">➕ Create</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">🎟️ All Coupons</div></div>
+    <table class="admin-table">
+      <thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Status</th><th>Del</th></tr></thead>
+      <tbody>
+        {{#each coupons}}
+        <tr>
+          <td><strong>{{this.code}}</strong></td>
+          <td>{{#if (eq this.type 'percent')}}{{this.value}}%{{else}}${{this.value}}{{/if}}</td>
+          <td>{{this.uses}}/{{this.max_uses}}</td>
+          <td><span class="badge {{#if this.active}}badge-success{{else}}badge-muted{{/if}}">{{#if this.active}}Active{{else}}Off{{/if}}</span></td>
+          <td>
+            <form action="/admin/coupons/{{this.id}}/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete?')">
+              <button type="submit" class="btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="shop-layout">
+  <!-- FILTERS SIDEBAR -->
+  <aside class="shop-sidebar">
+    <div class="sidebar-header">
+      <h3>🔍 Filter</h3>
+      <a href="/shop" class="clear-filters">Clear all</a>
+    </div>
+    {{#if categories.length}}
+    <div class="filter-group">
+      <h4>Categories</h4>
+      {{#each categories}}
+      <a href="/shop?cat={{this.slug}}" class="filter-opt {{#if (eq ../currentCat this.slug)}}active{{/if}}">
+        {{this.name}}
+      </a>
+      {{/each}}
+    </div>
+    {{/if}}
+    <div class="filter-group">
+      <h4>Sort By</h4>
+      <a href="/shop?{{#if currentCat}}cat={{currentCat}}&{{/if}}sort=price_asc" class="filter-opt {{#if (eq sort 'price_asc')}}active{{/if}}">Price: Low to High</a>
+      <a href="/shop?{{#if currentCat}}cat={{currentCat}}&{{/if}}sort=price_desc" class="filter-opt {{#if (eq sort 'price_desc')}}active{{/if}}">Price: High to Low</a>
+      <a href="/shop?{{#if currentCat}}cat={{currentCat}}&{{/if}}sort=name" class="filter-opt {{#if (eq sort 'name')}}active{{/if}}">Name A-Z</a>
+    </div>
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <form action="/shop" method="GET" class="price-form">
+        {{#if currentCat}}<input type="hidden" name="cat" value="{{currentCat}}">{{/if}}
+        <input type="number" name="min" placeholder="Min $" value="{{min}}">
+        <input type="number" name="max" placeholder="Max $" value="{{max}}">
+        <button type="submit" class="btn-filter">Apply</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <div class="shop-main">
+    <div class="shop-topbar">
+      <div class="shop-count">{{total}} products found</div>
+      <form action="/shop" method="GET" class="sort-form">
+        <select name="sort" onchange="this.form.submit()">
+          <option value="">Sort by</option>
+          <option value="price_asc" {{#if (eq sort 'price_asc')}}selected{{/if}}>Price: Low to High</option>
+          <option value="price_desc" {{#if (eq sort 'price_desc')}}selected{{/if}}>Price: High to Low</option>
+          <option value="name" {{#if (eq sort 'name')}}selected{{/if}}>Name A-Z</option>
+        </select>
+      </form>
+    </div>
+
+    {{#if products.length}}
+    <div class="products-grid">
+      {{#each products}}
+      <div class="product-card">
+        <a href="/product/{{this.slug}}" class="product-img-wrap">
+          {{#if this.images.[0]}}
+            <img src="{{this.images.[0]}}" alt="{{this.name}}" loading="lazy">
+          {{else}}
+            <div class="product-img-placeholder">🛍️</div>
+          {{/if}}
+          {{#if this.compare_price}}<div class="product-badge">SALE</div>{{/if}}
+          {{#unless this.stock}}<div class="product-badge badge-oos">Out of Stock</div>{{/unless}}
+        </a>
+        <div class="product-info">
+          <div class="product-cat">{{this.cat_name}}</div>
+          <h3><a href="/product/{{this.slug}}">{{this.name}}</a></h3>
+          <div class="product-price">
+            <span class="price-main">{{../cfg.currency}}{{this.price}}</span>
+            {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
+          </div>
+          <div class="product-actions">
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="product_id" value="{{this.id}}">
+              <input type="hidden" name="qty" value="1">
+              <button type="submit" class="btn-cart" {{#unless this.stock}}disabled{{/unless}}>
+                {{#if this.stock}}🛒 Add to Cart{{else}}Out of Stock{{/if}}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    <!-- PAGINATION -->
+    {{#if (gt totalPages 1)}}
+    <div class="pagination">
+      {{#if hasPrev}}<a href="/shop?page={{prevPage}}{{#if currentCat}}&cat={{currentCat}}{{/if}}" class="page-btn">← Prev</a>{{/if}}
+      <span class="page-info">Page {{currentPage}} of {{totalPages}}</span>
+      {{#if hasNext}}<a href="/shop?page={{nextPage}}{{#if currentCat}}&cat={{currentCat}}{{/if}}" class="page-btn">Next →</a>{{/if}}
+    </div>
+    {{/if}}
+
+    {{else}}
+    <div class="empty-state">
+      <div style="font-size:4rem">🔍</div>
+      <h3>No products found</h3>
+      <p>Try adjusting your filters or search terms</p>
+      <a href="/shop" class="btn-primary">Browse All Products</a>
+    </div>
+    {{/if}}
+  </div>
+</div>

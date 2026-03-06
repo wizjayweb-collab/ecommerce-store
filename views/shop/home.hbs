@@ -1,0 +1,163 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Free shipping on orders over {{cfg.currency}}{{cfg.free_shipping_above}}</div>
+    <h1>{{cfg.hero_title}}</h1>
+    <p>{{cfg.hero_desc}}</p>
+    <div class="hero-btns">
+      <a href="/shop" class="btn-primary">🛍️ Shop Now</a>
+      <a href="/orders/track" class="btn-outline">📦 Track Order</a>
+    </div>
+    <div class="hero-trust">
+      <span>✅ Secure Payments</span>
+      <span>🚚 Fast Delivery</span>
+      <span>↩️ Easy Returns</span>
+      <span>💬 24/7 Support</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-emoji-main">🛍️</div>
+    <div class="hero-float f1">📱</div>
+    <div class="hero-float f2">👟</div>
+    <div class="hero-float f3">⌚</div>
+    <div class="hero-float f4">💄</div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by <span>Category</span></h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="categories-grid">
+      {{#each categories}}
+      <a href="/category/{{this.slug}}" class="cat-card">
+        <div class="cat-emoji">
+          {{#if (eq this.slug 'electronics')}}📱{{/if}}
+          {{#if (eq this.slug 'fashion')}}👗{{/if}}
+          {{#if (eq this.slug 'home-living')}}🏠{{/if}}
+          {{#if (eq this.slug 'beauty')}}💄{{/if}}
+          {{#if (eq this.slug 'sports')}}⚽{{/if}}
+          {{#if (eq this.slug 'books')}}📚{{/if}}
+        </div>
+        <div class="cat-name">{{this.name}}</div>
+        <div class="cat-desc">{{this.description}}</div>
+      </a>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+{{#if featured}}
+<section class="section products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>⭐ Featured <span>Products</span></h2>
+      <p>Hand-picked items just for you</p>
+    </div>
+    <div class="products-grid">
+      {{#each featured}}
+      <div class="product-card">
+        <a href="/product/{{this.slug}}" class="product-img-wrap">
+          {{#if this.images.[0]}}
+            <img src="{{this.images.[0]}}" alt="{{this.name}}" loading="lazy">
+          {{else}}
+            <div class="product-img-placeholder">🛍️</div>
+          {{/if}}
+          {{#if this.compare_price}}<div class="product-badge">SALE</div>{{/if}}
+        </a>
+        <div class="product-info">
+          <div class="product-cat">{{this.cat_name}}</div>
+          <h3><a href="/product/{{this.slug}}">{{this.name}}</a></h3>
+          <div class="product-price">
+            <span class="price-main">{{../cfg.currency}}{{this.price}}</span>
+            {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
+          </div>
+          <div class="product-actions">
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="product_id" value="{{this.id}}">
+              <input type="hidden" name="qty" value="1">
+              <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="/shop" class="btn-primary">View All Products →</a>
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<!-- WHY US -->
+<section class="section why-section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Orders delivered within 2-5 business days. Free shipping on orders over {{cfg.currency}}{{cfg.free_shipping_above}}.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>Secure Shopping</h3>
+        <p>Your payment and personal information are always protected with us.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">↩️</div>
+        <h3>Easy Returns</h3>
+        <p>Not satisfied? Return your order within 30 days for a full refund.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>24/7 Support</h3>
+        <p>Our customer support team is always ready to help you with any questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+{{#if newArrivals}}
+<section class="section products-section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2>🆕 New <span>Arrivals</span></h2>
+      <p>Fresh products just added to our store</p>
+    </div>
+    <div class="products-grid">
+      {{#each newArrivals}}
+      <div class="product-card">
+        <a href="/product/{{this.slug}}" class="product-img-wrap">
+          {{#if this.images.[0]}}
+            <img src="{{this.images.[0]}}" alt="{{this.name}}" loading="lazy">
+          {{else}}
+            <div class="product-img-placeholder">🛍️</div>
+          {{/if}}
+        </a>
+        <div class="product-info">
+          <div class="product-cat">{{this.cat_name}}</div>
+          <h3><a href="/product/{{this.slug}}">{{this.name}}</a></h3>
+          <div class="product-price">
+            <span class="price-main">{{../cfg.currency}}{{this.price}}</span>
+            {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
+          </div>
+          <div class="product-actions">
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="product_id" value="{{this.id}}">
+              <input type="hidden" name="qty" value="1">
+              <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}

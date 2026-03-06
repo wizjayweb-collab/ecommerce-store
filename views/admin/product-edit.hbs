@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h1>✏️ Edit Product</h1>
+  <a href="/admin/products" class="btn-sm">← Back</a>
+</div>
+<div class="admin-card" style="max-width:700px">
+  <form action="/admin/products/{{product.id}}/edit" method="POST" enctype="multipart/form-data" class="admin-form">
+    <div class="fg"><label>Name</label><input type="text" name="name" value="{{product.name}}" required></div>
+    <div class="fg"><label>Description</label><textarea name="description" rows="3">{{product.description}}</textarea></div>
+    <div class="fg"><label>Price</label><input type="number" name="price" step="0.01" value="{{product.price}}" required></div>
+    <div class="fg"><label>Compare Price</label><input type="number" name="compare_price" step="0.01" value="{{product.compare_price}}"></div>
+    <div class="fg"><label>Stock</label><input type="number" name="stock" value="{{product.stock}}" required></div>
+    <div class="fg"><label>Category</label>
+      <select name="category_id">
+        <option value="">None</option>
+        {{#each categories}}
+        <option value="{{this.id}}" {{#if (eq this.id ../product.category_id)}}selected{{/if}}>{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="fg"><label>Tags</label><input type="text" name="tags" value="{{product.tags}}"></div>
+    {{#if product.images.[0]}}
+    <div class="fg">
+      <label>Current Image</label>
+      <img src="{{product.images.[0]}}" style="width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px">
+    </div>
+    {{/if}}
+    <div class="fg"><label>New Image</label><input type="file" name="image" accept="image/*"></div>
+    <div class="fg"><label><input type="checkbox" name="featured" value="on" {{#if product.featured}}checked{{/if}}> Featured</label></div>
+    <div class="fg"><label><input type="checkbox" name="active" value="on" {{#if product.active}}checked{{/if}}> Active</label></div>
+    <button type="submit" class="btn-primary-admin">💾 Save Changes</button>
+  </form>
+</div>

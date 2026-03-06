@@ -1,0 +1,31 @@
+<div class="page-header"><h1>🏷️ Categories</h1></div>
+<div style="display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start">
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">➕ Add Category</div></div>
+    <form action="/admin/categories" method="POST" class="admin-form">
+      <div class="fg"><label>Name *</label><input type="text" name="name" required></div>
+      <div class="fg"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+      <button type="submit" class="btn-primary-admin" style="width:100%">➕ Add</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-header"><div class="admin-card-title">🏷️ All Categories</div></div>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Slug</th><th>Products</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each categories}}
+        <tr>
+          <td><strong>{{this.name}}</strong></td>
+          <td><small>{{this.slug}}</small></td>
+          <td><span class="badge">{{this.product_count}}</span></td>
+          <td>
+            <form action="/admin/categories/{{this.id}}/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete?')">
+              <button type="submit" class="btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

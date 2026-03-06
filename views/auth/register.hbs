@@ -1,0 +1,16 @@
+<div class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-logo"><a href="/">🛍️ ShopWave</a></div>
+    <h2>Create Account</h2>
+    <p>Join ShopWave today</p>
+    {{#if error}}<div class="alert-error-sm">❌ {{error}}</div>{{/if}}
+    <form action="/auth/register" method="POST" class="auth-form">
+      <div class="fg"><label>Full Name</label><input type="text" name="name" required autofocus></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" required></div>
+      <div class="fg"><label>Password</label><input type="password" name="password" required></div>
+      <div class="fg"><label>Confirm Password</label><input type="password" name="confirm_password" required></div>
+      <button type="submit" class="btn-primary" style="width:100%">Create Account →</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/auth/login">Login here</a></p>
+  </div>
+</div>

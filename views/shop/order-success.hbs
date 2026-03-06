@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="order-success">
+    <div class="success-icon">🎉</div>
+    <h1>Order Confirmed!</h1>
+    <p>Thank you <strong>{{order.guest_name}}</strong>! Your order #{{order.id}} has been placed successfully.</p>
+    <div class="order-details-box">
+      <div class="od-row"><span>Order ID</span><strong>#{{order.id}}</strong></div>
+      <div class="od-row"><span>Total</span><strong>{{cfg.currency}}{{order.total}}</strong></div>
+      <div class="od-row"><span>Payment</span><strong>{{order.payment_method}}</strong></div>
+      <div class="od-row"><span>Status</span><strong class="status-badge status-{{order.status}}">{{order.status}}</strong></div>
+    </div>
+    <p style="color:#666;margin-bottom:32px">A confirmation will be sent to <strong>{{order.guest_email}}</strong></p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="/orders/track" class="btn-primary">📦 Track Order</a>
+      <a href="/shop" class="btn-outline-dark">Continue Shopping</a>
+    </div>
+  </div>
+</div>

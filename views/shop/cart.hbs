@@ -1,0 +1,55 @@
+<div class="container">
+  <h1 class="page-title">🛒 Your Cart</h1>
+  {{#if isEmpty}}
+  <div class="empty-cart">
+    <div style="font-size:5rem">🛒</div>
+    <h2>Your cart is empty</h2>
+    <p>Looks like you haven't added anything yet</p>
+    <a href="/shop" class="btn-primary">Start Shopping →</a>
+  </div>
+  {{else}}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {{#each items}}
+      <div class="cart-item">
+        <div class="cart-item-img">
+          {{#if this.images.[0]}}
+            <img src="{{this.images.[0]}}" alt="{{this.name}}">
+          {{else}}
+            <div class="cart-img-placeholder">🛍️</div>
+          {{/if}}
+        </div>
+        <div class="cart-item-info">
+          <h3>{{this.name}}</h3>
+          <div class="cart-item-price">{{../cfg.currency}}{{this.price}}</div>
+        </div>
+        <div class="cart-item-actions">
+          <form action="/cart/update" method="POST" class="qty-form">
+            <input type="hidden" name="product_id" value="{{this.id}}">
+            <div class="qty-mini">
+              <button type="submit" name="qty" value="{{subtract this.qty 1}}">−</button>
+              <span>{{this.qty}}</span>
+              <button type="submit" name="qty" value="{{add this.qty 1}}">+</button>
+            </div>
+          </form>
+          <div class="cart-line-total">{{../cfg.currency}}{{this.lineTotal}}</div>
+          <form action="/cart/remove" method="POST">
+            <input type="hidden" name="product_id" value="{{this.id}}">
+            <button type="submit" class="btn-remove">🗑️</button>
+          </form>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>{{cfg.currency}}{{subtotal}}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>{{#if (eq shipping '0.00')}}FREE{{else}}{{cfg.currency}}{{shipping}}{{/if}}</span></div>
+      {{#unless (eq shipping '0.00')}}<div class="free-ship-note">Add {{cfg.currency}}{{freeShippingAbove}} more for free shipping!</div>{{/unless}}
+      <div class="summary-row total-row"><span>Total</span><span>{{cfg.currency}}{{total}}</span></div>
+      <a href="/cart/checkout" class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:20px">Checkout →</a>
+      <a href="/shop" class="btn-outline-sm">← Continue Shopping</a>
+    </div>
+  </div>
+  {{/if}}
+</div>
