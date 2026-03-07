@@ -20,6 +20,33 @@ async function getCartWithProducts(cart) {
   }).filter(Boolean);
 }
 
+// ADD TO CART — fixes the 404
+router.post('/add', async (req, res) => {
+  const { product_id, qty=1 } = req.body;
+  try {
+    const prod = await db.query("SELECT * FROM products WHERE id=$1 AND active=true",[product_id]);
+    if (!prod.rows[0]) {
+      req.flash('error','Product not found');
+      return res.redirect('back');
+    }
+    if (!req.session.cart) req.session.cart = [];
+    const existing = req.session.cart.find(i => i.id === parseInt(product_id));
+    if (existing) {
+      existing.qty += parseInt(qty);
+    } else {
+      req.session.cart.push({ id: parseInt(product_id), qty: parseInt(qty) });
+    }
+    req.flash('success', `✅ ${prod.rows[0].name} added to cart!`);
+    // Redirect back to where user was — NOT to /cart
+    const referer = req.headers.referer || '/shop';
+    res.redirect(referer);
+  } catch(e) {
+    console.error('Cart add error:', e);
+    req.flash('error','Could not add to cart');
+    res.redirect('back');
+  }
+});
+
 router.get('/', async (req, res) => {
   const cfg = await getSettings();
   const cart = req.session.cart || [];
@@ -28,30 +55,13 @@ router.get('/', async (req, res) => {
   const shipping = subtotal > Number(cfg.free_shipping_above) ? 0 : Number(cfg.shipping_fee);
   const total = subtotal + shipping;
   res.render('shop/cart', {
-    title:'Cart', cfg, items,
+    title:'Cart — '+cfg.store_name, cfg, items,
     subtotal: subtotal.toFixed(2),
     shipping: shipping.toFixed(2),
     total: total.toFixed(2),
     freeShippingAbove: cfg.free_shipping_above,
     isEmpty: items.length === 0,
   });
-});
-
-router.post('/add', async (req, res) => {
-  const { product_id, qty=1 } = req.body;
-  try {
-    const prod = await db.query("SELECT * FROM products WHERE id=$1 AND active=true",[product_id]);
-    if (!prod.rows[0]) { req.flash('error','Product not found'); return res.redirect('back'); }
-    if (!req.session.cart) req.session.cart = [];
-    const existing = req.session.cart.find(i => i.id === parseInt(product_id));
-    if (existing) {
-      existing.qty += parseInt(qty);
-    } else {
-      req.session.cart.push({ id: parseInt(product_id), qty: parseInt(qty) });
-    }
-    req.flash('success', `${prod.rows[0].name} added to cart!`);
-    res.redirect('back');
-  } catch(e) { res.redirect('back'); }
 });
 
 router.post('/update', (req, res) => {
@@ -71,7 +81,7 @@ router.post('/update', (req, res) => {
 router.post('/remove', (req, res) => {
   const { product_id } = req.body;
   req.session.cart = (req.session.cart || []).filter(i => i.id !== parseInt(product_id));
-  req.flash('success','Item removed');
+  req.flash('success','Item removed from cart');
   res.redirect('/cart');
 });
 
@@ -106,12 +116,15 @@ router.post('/checkout', async (req, res) => {
     const result = await db.query(
       `INSERT INTO orders (user_id,guest_name,guest_email,guest_phone,items,subtotal,shipping,total,shipping_address,payment_method,notes)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
-      [req.session.user?.id||null, name, email, phone, JSON.stringify(orderItems), subtotal, shipping, total, JSON.stringify(shippingAddress), payment_method||'pay_on_delivery', notes||'']
+      [req.session.user?.id||null,name,email,phone,JSON.stringify(orderItems),subtotal,shipping,total,JSON.stringify(shippingAddress),payment_method||'pay_on_delivery',notes||'']
     );
-    const orderId = result.rows[0].id;
     req.session.cart = [];
-    res.redirect(`/orders/success/${orderId}`);
-  } catch(e) { console.error(e); req.flash('error','Order failed. Try again.'); res.redirect('/cart/checkout'); }
+    res.redirect(`/orders/success/${result.rows[0].id}`);
+  } catch(e) {
+    console.error('Checkout error:', e);
+    req.flash('error','Order failed. Please try again.');
+    res.redirect('/cart/checkout');
+  }
 });
 
 module.exports = router;
