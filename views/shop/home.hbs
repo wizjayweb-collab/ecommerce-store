@@ -77,10 +77,13 @@
             {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
           </div>
           <div class="product-actions">
-            <form action="/cart/add" method="POST">
+            <form action="/cart/add" method="POST" style="flex:1">
               <input type="hidden" name="product_id" value="{{this.id}}">
               <input type="hidden" name="qty" value="1">
               <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+            </form>
+            <form action="/wishlist/{{this.id}}" method="POST">
+              <button type="submit" class="btn-wish" title="Add to Wishlist">❤️</button>
             </form>
           </div>
         </div>
@@ -139,6 +142,7 @@
           {{else}}
             <div class="product-img-placeholder">🛍️</div>
           {{/if}}
+          {{#if this.compare_price}}<div class="product-badge">SALE</div>{{/if}}
         </a>
         <div class="product-info">
           <div class="product-cat">{{this.cat_name}}</div>
@@ -148,10 +152,13 @@
             {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
           </div>
           <div class="product-actions">
-            <form action="/cart/add" method="POST">
+            <form action="/cart/add" method="POST" style="flex:1">
               <input type="hidden" name="product_id" value="{{this.id}}">
               <input type="hidden" name="qty" value="1">
               <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+            </form>
+            <form action="/wishlist/{{this.id}}" method="POST">
+              <button type="submit" class="btn-wish" title="Add to Wishlist">❤️</button>
             </form>
           </div>
         </div>

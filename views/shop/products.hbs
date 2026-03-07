@@ -1,5 +1,4 @@
 <div class="shop-layout">
-  <!-- FILTERS SIDEBAR -->
   <aside class="shop-sidebar">
     <div class="sidebar-header">
       <h3>🔍 Filter</h3>
@@ -9,9 +8,7 @@
     <div class="filter-group">
       <h4>Categories</h4>
       {{#each categories}}
-      <a href="/shop?cat={{this.slug}}" class="filter-opt {{#if (eq ../currentCat this.slug)}}active{{/if}}">
-        {{this.name}}
-      </a>
+      <a href="/shop?cat={{this.slug}}" class="filter-opt {{#if (eq ../currentCat this.slug)}}active{{/if}}">{{this.name}}</a>
       {{/each}}
     </div>
     {{/if}}
@@ -32,7 +29,6 @@
     </div>
   </aside>
 
-  <!-- PRODUCTS -->
   <div class="shop-main">
     <div class="shop-topbar">
       <div class="shop-count">{{total}} products found</div>
@@ -67,11 +63,16 @@
             {{#if this.compare_price}}<span class="price-old">{{../cfg.currency}}{{this.compare_price}}</span>{{/if}}
           </div>
           <div class="product-actions">
-            <form action="/cart/add" method="POST">
+            <form action="/cart/add" method="POST" style="flex:1">
               <input type="hidden" name="product_id" value="{{this.id}}">
               <input type="hidden" name="qty" value="1">
               <button type="submit" class="btn-cart" {{#unless this.stock}}disabled{{/unless}}>
                 {{#if this.stock}}🛒 Add to Cart{{else}}Out of Stock{{/if}}
+              </button>
+            </form>
+            <form action="/wishlist/{{this.id}}" method="POST">
+              <button type="submit" class="btn-wish {{#if (includes ../wishlist this.id)}}wished{{/if}}" title="{{#if (includes ../wishlist this.id)}}Remove from Wishlist{{else}}Add to Wishlist{{/if}}">
+                {{#if (includes ../wishlist this.id)}}❤️{{else}}🤍{{/if}}
               </button>
             </form>
           </div>
@@ -80,7 +81,6 @@
       {{/each}}
     </div>
 
-    <!-- PAGINATION -->
     {{#if (gt totalPages 1)}}
     <div class="pagination">
       {{#if hasPrev}}<a href="/shop?page={{prevPage}}{{#if currentCat}}&cat={{currentCat}}{{/if}}" class="page-btn">← Prev</a>{{/if}}
@@ -94,7 +94,7 @@
       <div style="font-size:4rem">🔍</div>
       <h3>No products found</h3>
       <p>Try adjusting your filters or search terms</p>
-      <a href="/shop" class="btn-primary">Browse All Products</a>
+      <a href="/shop" class="btn-primary" style="margin-top:16px;display:inline-block">Browse All Products</a>
     </div>
     {{/if}}
   </div>

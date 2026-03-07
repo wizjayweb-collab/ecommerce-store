@@ -426,3 +426,9 @@ img { max-width:100%; }
   .form-row-2{grid-template-columns:1fr!important;}
   .footer-col{grid-template-columns:1fr;}
 }
+
+/* WISHLIST BUTTON */
+.product-actions{display:flex;gap:8px;align-items:center;}
+.btn-wish{background:#fff0f3;border:2px solid #fecdd3;color:#e11d48;padding:9px 12px;border-radius:8px;font-size:1rem;cursor:pointer;transition:all 0.3s;flex-shrink:0;line-height:1;}
+.btn-wish:hover{background:#ffe4e6;border-color:#fda4af;transform:scale(1.1);}
+.btn-wish.wished{background:#fee2e2;border-color:#f87171;}
